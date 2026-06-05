@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CG Vibe Canvas — AIが書いたCGコードを描画する</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div class="brand-text">
+        <h1>CG Vibe Canvas</h1>
+        <p>AIが書いたCGコード（ポリゴン・影・マテリアル）を、その場で描画する</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="select-wrap">
+        <span>サンプル</span>
+        <select id="examples"></select>
+      </label>
+      <button id="run" class="btn btn-primary" title="Ctrl/Cmd + Enter">▶ 描画 (⌘↵)</button>
+      <button id="reset" class="btn">↺ リセット</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane pane-editor">
+      <div class="pane-head">
+        <span class="pane-title">CGコード</span>
+        <span class="hint">scene / camera / renderer / controls / THREE / setUpdate(t=&gt;{}) が使えます</span>
+      </div>
+      <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="pane pane-preview">
+      <div class="pane-head">
+        <span class="pane-title">プレビュー</span>
+        <span id="status" class="status status-ok">待機中</span>
+      </div>
+      <div class="preview-stage">
+        <iframe id="stage" title="CG preview" sandbox="allow-scripts"></iframe>
+      </div>
+      <div id="error" class="error-bar" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span>このツールは <strong>AIにCGコードを書かせ、人間が品質を判断する</strong> という制作フローを実験するための最小プレイグラウンドです。</span>
+    <span class="foot-right">Three.js (ESM/CDN) · ビルド不要 · クライアント完結</span>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
